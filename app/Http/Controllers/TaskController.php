@@ -34,4 +34,29 @@ class TaskController extends Controller
 
         return redirect()->route('tasks.index');
     }
+
+    public function edit($id)
+    {
+        $task = Task::findOrFail($id); 
+        return view('tasks.edit', compact('task')); 
+    }
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'title' => 'required',
+            'description' => 'nullable',
+        ]);
+    
+        $task = Task::findOrFail($id); 
+    
+  
+        $task->update([
+            'title' => $request->title,
+            'description' => $request->description,
+            'status' => $request->status ?? $task->status, 
+        ]);
+    
+        return redirect()->route('tasks.index'); 
+    }
+    
 }

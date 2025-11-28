@@ -1,20 +1,19 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Task List</title>
-</head>
-<body>
+@extends('layouts.app')
 
-<h1>My Task List</h1>
+@section('title', 'My Task List')
+
+@section('content')
+
+<h2>My Task List</h2>
 
 <form action="{{ route('tasks.store') }}" method="POST">
     @csrf
 
-    <label>Task Name:</label><br>
-    <input type="text" name="title" required><br><br>
+    <label for="title">Task Name:</label><br>
+    <input type="text" id="title" name="title" required><br><br>
 
-    <label>Description:</label><br>
-    <textarea name="description"></textarea><br><br>
+    <label for="description">Description:</label><br>
+    <textarea id="description" name="description"></textarea><br><br>
 
     <button type="submit">Add Task</button>
 </form>
@@ -26,21 +25,27 @@
         <tr>
             <th>Task Name</th>
             <th>Description</th>
-            <th>Delete</th>
+            <th>Status</th>
+            <th>Action</th>
         </tr>
     </thead>
-
     <tbody>
         @forelse($tasks as $task)
             <tr>
                 <td>{{ $task->title }}</td>
                 <td>{{ $task->description }}</td>
-
+                <td>{{ $task->status }}</td>
                 <td>
-                    <form action="{{ route('tasks.destroy', $task->id) }}" method="POST">
+                    
+                    <a href="{{ route('tasks.edit', $task->id) }}">
+                        <button type="button">Edit</button>
+                    </a>
+
+                    
+                    <form action="{{ route('tasks.destroy', $task->id) }}" method="POST" style="display:inline;">
                         @csrf
                         @method('DELETE')
-                        <button type="submit">Delete</button>
+                        <button type="submit" onclick="return confirm('Are you sure you want to delete this task?')">Delete</button>
                     </form>
                 </td>
             </tr>
@@ -52,5 +57,4 @@
     </tbody>
 </table>
 
-</body>
-</html>
+@endsection
